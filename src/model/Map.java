@@ -1,6 +1,7 @@
 package model;
 public class Map {
-    private Symbol [][] grid = new Symbol[3][3];
+    private int size = 4;
+    private Symbol [][] grid = new Symbol[size][size];
 
     public Map(){
         for(int i = 0; i < grid.length; i++){
@@ -18,6 +19,10 @@ public class Map {
         return grid[row][col];
     }
 
+    public int getMapSize(){
+        return size;
+    }
+
     public void drawMap(){
         for(int i = 0; i < grid.length; i++){
             System.out.println();
@@ -26,5 +31,6 @@ public class Map {
                 System.out.print(cellValue + " ");
             }
         }
+        System.out.println();
     }
 }
