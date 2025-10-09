@@ -76,8 +76,12 @@ public class Map {
         return grid.get(row).get(col);
     }
 
-    public int getMapSize(){
+    public int getMapRows(){
         return grid.size();
+    }
+
+    public int getMapCols(){
+        return grid.get(0).size();
     }
 
     public void drawMap(){
