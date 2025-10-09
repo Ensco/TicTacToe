@@ -11,7 +11,7 @@ public class app {
         Game game = new Game(p1,p2);
 
         while(!game.getGameState()){
-            game.drawBoard();
+            game.renderMap();
             System.out.println("it's " + game.getCurrPlayer().getName() + " turn. Write your coordinates!");
 
 
@@ -24,7 +24,7 @@ public class app {
                 game.setGameStateToWin();
             }
         }
-        game.drawBoard();
+        game.renderMap();
 
         sc.close();
 
