@@ -38,14 +38,15 @@ public class Game {
 
     //Places symbol of current player and switches and updates turn.
     public void playTurn(int row, int col){
+        Symbol sym = currentPlayer.getSymbol();
         try{
             if(map.getCell(row,col) != Symbol.EMPTY){
                 System.out.println("You cant place your symbol here!");
                 return;
             }else{
-                map.placeSymbol(row, col,currentPlayer.getSymbol());
+                map.placeSymbol(sym, row, col);
             }
-            if (isGameWon(currentPlayer, row, col)) {
+            if (isGameWon(sym, row, col)) {
                 System.out.println(currentPlayer.getName() + " won!");
                 gameWon = true;
                 return;
@@ -60,10 +61,10 @@ public class Game {
     public void switchTurn(){
         currentPlayer = players[round % players.length];
     }
-    public boolean isGameWon(Player currentPlayer,int row,int col){
+    public boolean isGameWon(Symbol sym,int row,int col){
         
-        if( checkHorizontal(currentPlayer, row, col)||
-        checkVertical(currentPlayer, row, col))
+        if( checkHorizontal(sym, row, col)||
+        checkVertical(sym, row, col))
             return true;
 
         //checks diagonals
@@ -83,7 +84,9 @@ public class Game {
         return false;
     }
 
-    private boolean checkHorizontal(Player player, int row, int col){
+    private boolean checkUpRightDiagonal(Player player)
+
+    private boolean checkHorizontal(Symbol sym, int row, int col){
         int connectedCounter = 1;
         // check down until 4 positions or hits edge
         for(int offset = 1; offset <= 4; offset++){
@@ -91,7 +94,7 @@ public class Game {
             if(currentCol < 0){
                 break;
             }
-            if(map.getCell(row,currentCol) == player.getSymbol()){
+            if(map.getCell(row,currentCol) == sym){
                  connectedCounter++;
             } else break;
         }
@@ -101,7 +104,7 @@ public class Game {
             if(currentCol > map.getMapCols()){
                 break;
             }
-            if(map.getCell(row,currentCol) == player.getSymbol()){ 
+            if(map.getCell(row,currentCol) == sym){ 
                 connectedCounter++;
             } else break;
         }
@@ -109,8 +112,7 @@ public class Game {
         return connectedCounter >= 4;
     }
 
-    private boolean checkVertical(Player player, int row, int col){
-        Symbol sym = player.getSymbol();
+    private boolean checkVertical(Symbol sym, int row, int col){
         int connectedCounter = 1;
 
         // check up until 4 positions or hits edge

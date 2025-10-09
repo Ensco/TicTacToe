@@ -60,7 +60,7 @@ public class Map {
     }
 
     //places symbol and expands if needed
-    public void placeSymbol(int row, int col, Symbol symbol){
+    public void placeSymbol(Symbol symbol, int row, int col){
         int lastRow = grid.size() - 1;
         int lastCol = grid.get(0).size() - 1;
 
