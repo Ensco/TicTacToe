@@ -60,12 +60,10 @@ public class Map {
         // Only expand if the cell is exactly on an edge
         if (row == 0){ 
         expandUp();
-        row++;
         } else if (row == lastRow) expandDown();
 
         if (col == 0){ 
             expandLeft();
-            col++;
         }else if (col == lastCol) expandRight();
     }
 
@@ -77,10 +75,10 @@ public class Map {
             throw new IndexOutOfBoundsException("Target cell is outside the grid.");
         }
 
-        expand(row, col);
 
         //sets the cell to intended vale
         grid.get(row).set(col,symbol);
+        expand(row, col);
     }
 
     public Symbol getCell(int row, int col){
@@ -94,7 +92,7 @@ public class Map {
     public void drawMap(){
         for(int i = 0; i < grid.size(); i++){
             System.out.println();
-            for(int j = 0; j < grid.size(); j++){
+            for(int j = 0; j < grid.get(0).size(); j++){
                 Symbol cellValue = getCell(i,j);
                 System.out.print(cellValue + " ");
             }
