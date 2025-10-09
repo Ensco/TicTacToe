@@ -52,7 +52,7 @@ public class Game {
             round++;
             switchTurn();
         } catch (Exception e) {
-            System.out.println("womp womp bad move");
+            System.out.println("Something went wrong, please try again");
         }
     }
 
