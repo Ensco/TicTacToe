@@ -11,6 +11,7 @@ public class Game {
     Player[] players = new Player[2];
     int round = 0;
     boolean gameWon = false;
+    private static final int WIN_LENGTH = 4; //win condition, default is connect 4
 
     public Game(Player player1, Player player2){
         this.player1 = player1;
@@ -28,7 +29,7 @@ public class Game {
         this.gameWon = true;
     }
 
-    public void drawBoard(){
+    public void renderMap(){
         map.drawMap();
     }
 
@@ -51,15 +52,15 @@ public class Game {
                 gameWon = true;
                 return;
             }
-            round++;
-            switchTurn();
+            nextTurn();
         } catch (Exception e) {
             System.out.println("Something went wrong, please try again");
             System.err.println(e);
         }
     }
 
-    public void switchTurn(){
+    public void nextTurn(){
+        round++;
         currentPlayer = players[round % players.length];
     }
     public boolean isGameWon(Symbol sym,int row,int col){
@@ -76,7 +77,7 @@ public class Game {
     private boolean checkUpperRightDiagonal(Symbol sym, int row, int col){
         int connectedCounter = 1;
         
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             //check upper-right diagonal until 4 positions or hits edge 
             int currentCol = col + offset;
             int currentRow = row - offset;
@@ -88,7 +89,7 @@ public class Game {
             }
         }
 
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             //check lower-left diagonal until 4 positions or hits edge 
             int currentCol = col - offset;
             int currentRow = row + offset;
@@ -99,13 +100,13 @@ public class Game {
                 connectedCounter++;
             }
         }
-        return connectedCounter >= 4;
+        return connectedCounter >= WIN_LENGTH;
     }
 
     private boolean checkUpperLeftDiagonal(Symbol sym, int row, int col){
         int connectedCounter = 1;
 
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             //check lower-right diagonal until 4 positions or hits edge 
             int currentCol = col + offset;
             int currentRow = row + offset;
@@ -117,7 +118,7 @@ public class Game {
             }
         }
 
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             //check upper-left diagonal until 4 positions or hits edge 
             int currentCol = col - offset;
             int currentRow = row - offset;
@@ -128,13 +129,13 @@ public class Game {
                 connectedCounter++;
             }
         }
-        return connectedCounter >= 4;
+        return connectedCounter >= WIN_LENGTH;
     }
 
     private boolean checkHorizontal(Symbol sym, int row, int col){
         int connectedCounter = 1;
         // check down until 4 positions or hits edge
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             int currentCol = col - offset;
             if(currentCol < 0){
                 break;
@@ -144,7 +145,7 @@ public class Game {
             } else break;
         }
         // check right until 4 positions or hits edge
-        for(int offset = 1 ; offset <= 4; offset++){
+        for(int offset = 1 ; offset <= WIN_LENGTH; offset++){
             int currentCol = col + offset;
             if(currentCol >= map.getMapCols()){
                 break;
@@ -154,14 +155,14 @@ public class Game {
             } else break;
         }
 
-        return connectedCounter >= 4;
+        return connectedCounter >= WIN_LENGTH;
     }
 
     private boolean checkVertical(Symbol sym, int row, int col){
         int connectedCounter = 1;
 
         // check up until 4 positions or hits edge
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             int currentRow = row - offset;
             if(currentRow < 0){ 
                 break;
@@ -172,7 +173,7 @@ public class Game {
         }
 
         // check down until 4 positions or hits edge
-        for(int offset = 1; offset <= 4; offset++){
+        for(int offset = 1; offset <= WIN_LENGTH; offset++){
             int currentRow = row + offset;
             if(currentRow >= map.getMapRows()){
                 break;
@@ -181,6 +182,6 @@ public class Game {
                  connectedCounter++;
             } else break;
         }
-        return connectedCounter >= 4;
+        return connectedCounter >= WIN_LENGTH;
     }
 }
