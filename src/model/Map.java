@@ -1,22 +1,27 @@
 package model;
+import java.util.ArrayList;
 public class Map {
     private int size = 4;
-    private Symbol [][] grid = new Symbol[size][size];
+    //private Symbol [][] grid = new Symbol[size][size];
+
+    private ArrayList<ArrayList<Symbol>> grid = new ArrayList<>();
 
     public Map(){
-        for(int i = 0; i < grid.length; i++){
-            for(int j = 0; j < grid.length; j++){
-                grid[i][j] = Symbol.EMPTY;
+        for(int i = 0; i < size; i++){
+            ArrayList<Symbol> row = new ArrayList<>();
+            for(int j = 0; j < size; j++){
+                row.add(Symbol.EMPTY);
             }
+            grid.add(row);
         }
     }
 
     public void setCell(int row, int col, Symbol symbol){
-        grid[row][col] = symbol;
+        grid.get(row).set(col,symbol);
     }
 
     public Symbol getCell(int row, int col){
-        return grid[row][col];
+        return grid.get(row).get(col);
     }
 
     public int getMapSize(){
@@ -24,9 +29,9 @@ public class Map {
     }
 
     public void drawMap(){
-        for(int i = 0; i < grid.length; i++){
+        for(int i = 0; i < size; i++){
             System.out.println();
-            for(int j = 0; j < grid.length; j++){
+            for(int j = 0; j < size; j++){
                 Symbol cellValue = getCell(i,j);
                 System.out.print(cellValue + " ");
             }
