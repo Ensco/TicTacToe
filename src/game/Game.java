@@ -55,6 +55,7 @@ public class Game {
             switchTurn();
         } catch (Exception e) {
             System.out.println("Something went wrong, please try again");
+            System.err.println(e);
         }
     }
 
@@ -64,27 +65,71 @@ public class Game {
     public boolean isGameWon(Symbol sym,int row,int col){
         
         if( checkHorizontal(sym, row, col)||
-        checkVertical(sym, row, col))
+        checkVertical(sym, row, col)||
+        checkUpperLeftDiagonal(sym, row, col)||
+        checkUpperRightDiagonal(sym, row, col))
             return true;
-
-        //checks diagonals
-        if (map.getCell(0, 0) == currentPlayer.getSymbol() &&
-            map.getCell(1, 1) == currentPlayer.getSymbol() &&
-            map.getCell(2, 2) == currentPlayer.getSymbol()&&
-            map.getCell(3, 3) == currentPlayer.getSymbol())
-                return true;
-
-        if (map.getCell(0, 3) == currentPlayer.getSymbol() &&
-            map.getCell(1, 2) == currentPlayer.getSymbol() &&
-            map.getCell(2, 1) == currentPlayer.getSymbol()&&
-            map.getCell(3, 0) == currentPlayer.getSymbol())
-                    return true;
-        
 
         return false;
     }
 
-    private boolean checkUpRightDiagonal(Player player)
+    private boolean checkUpperRightDiagonal(Symbol sym, int row, int col){
+        int connectedCounter = 1;
+        
+        for(int offset = 1; offset <= 4; offset++){
+            //check upper-right diagonal until 4 positions or hits edge 
+            int currentCol = col + offset;
+            int currentRow = row - offset;
+            if(currentCol > map.getMapCols() || currentRow < 0){
+                break;
+            }
+            if(map.getCell(currentRow, currentCol) == sym){
+                connectedCounter++;
+            }
+        }
+
+        for(int offset = 1; offset <= 4; offset++){
+            //check lower-left diagonal until 4 positions or hits edge 
+            int currentCol = col - offset;
+            int currentRow = row + offset;
+            if(currentCol < 0 || currentRow >= map.getMapRows()){
+                break;
+            }
+            if(map.getCell(currentRow, currentCol) == sym){
+                connectedCounter++;
+            }
+        }
+        return connectedCounter >= 4;
+    }
+
+    private boolean checkUpperLeftDiagonal(Symbol sym, int row, int col){
+        int connectedCounter = 1;
+
+        for(int offset = 1; offset <= 4; offset++){
+            //check lower-right diagonal until 4 positions or hits edge 
+            int currentCol = col + offset;
+            int currentRow = row + offset;
+            if(currentCol >= map.getMapCols() || currentRow >= map.getMapRows()){
+                break;
+            }
+            if(map.getCell(currentRow, currentCol) == sym){
+                connectedCounter++;
+            }
+        }
+
+        for(int offset = 1; offset <= 4; offset++){
+            //check upper-left diagonal until 4 positions or hits edge 
+            int currentCol = col - offset;
+            int currentRow = row - offset;
+            if(currentCol < 0 || currentRow < 0){
+                break;
+            }
+            if(map.getCell(currentRow, currentCol) == sym){
+                connectedCounter++;
+            }
+        }
+        return connectedCounter >= 4;
+    }
 
     private boolean checkHorizontal(Symbol sym, int row, int col){
         int connectedCounter = 1;
@@ -101,7 +146,7 @@ public class Game {
         // check right until 4 positions or hits edge
         for(int offset = 1 ; offset <= 4; offset++){
             int currentCol = col + offset;
-            if(currentCol > map.getMapCols()){
+            if(currentCol >= map.getMapCols()){
                 break;
             }
             if(map.getCell(row,currentCol) == sym){ 
