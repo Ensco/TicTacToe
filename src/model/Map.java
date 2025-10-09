@@ -40,6 +40,7 @@ public class Map {
         }
     }
 
+    //checks if the intended coordinates is at the edge of map and expands if so.
     public void expandIfNeeded(int row, int col){
         int lastRow = grid.size() - 1;
         int lastCol = grid.get(0).size() - 1;
@@ -58,6 +59,7 @@ public class Map {
         grid.get(row).set(col,symbol);
     }
 
+    //places symbol and expands if needed
     public void placeSymbol(int row, int col, Symbol symbol){
         int lastRow = grid.size() - 1;
         int lastCol = grid.get(0).size() - 1;

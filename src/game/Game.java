@@ -36,6 +36,7 @@ public class Game {
         return currentPlayer;
     }
 
+    //Places symbol of current player and switches and updates turn.
     public void playTurn(int row, int col){
         try{
             if(map.getCell(row,col) != Symbol.EMPTY){
@@ -75,7 +76,7 @@ public class Game {
                 map.getCell(3, i) == currentPlayer.getSymbol())
                     return true;
         }
-
+        //checks diagonals
         if (map.getCell(0, 0) == currentPlayer.getSymbol() &&
             map.getCell(1, 1) == currentPlayer.getSymbol() &&
             map.getCell(2, 2) == currentPlayer.getSymbol()&&
