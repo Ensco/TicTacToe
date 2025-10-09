@@ -59,11 +59,6 @@ public class Game {
     public void switchTurn(){
         currentPlayer = players[round % players.length];
     }
-
-    // public void expandMap(){
-    //     map.expand();
-    // }
-
     public boolean checkWin(Player currentPlayer){
         int n = map.getMapSize();
 
