@@ -25,7 +25,7 @@ public class Game {
     }
 
     public void setGameStateToWin(){
-            this.gameWon = true;
+        this.gameWon = true;
     }
 
     public void drawBoard(){
@@ -42,17 +42,13 @@ public class Game {
                 System.out.println("You cant place your symbol here!");
                 return;
             }else{
-                map.setCell(row, col,currentPlayer.getSymbol());
+                map.placeSymbol(row, col,currentPlayer.getSymbol());
             }
             if (checkWin(currentPlayer) == true) {
                 System.out.println(currentPlayer.getName() + " won!");
                 gameWon = true;
                 return;
             }
-            // if(row == map.getMapSize() - 1 || col == map.getMapSize() - 1 ||
-            // row == ){
-            //     expandMap();
-            // }
             round++;
             switchTurn();
         } catch (Exception e) {
