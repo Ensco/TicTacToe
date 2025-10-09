@@ -49,6 +49,10 @@ public class Game {
                 gameWon = true;
                 return;
             }
+            // if(row == map.getMapSize() - 1 || col == map.getMapSize() - 1 ||
+            // row == ){
+            //     expandMap();
+            // }
             round++;
             switchTurn();
         } catch (Exception e) {
@@ -59,6 +63,10 @@ public class Game {
     public void switchTurn(){
         currentPlayer = players[round % players.length];
     }
+
+    // public void expandMap(){
+    //     map.expand();
+    // }
 
     public boolean checkWin(Player currentPlayer){
         int n = map.getMapSize();
