@@ -14,19 +14,6 @@ public class Map {
         }
     }
 
-    // public void expandMap(){
-    //     size++;
-    //     for(ArrayList<Symbol> row :grid){
-    //         row.add(Symbol.EMPTY);
-    //     }
-
-    //     ArrayList<Symbol> newRow = new ArrayList<>();
-    //     for (int j = 0; j < size; j++) {
-    //         newRow.add(Symbol.EMPTY);
-    //     }
-    //     grid.add(newRow);
-    // }
-
     private void expandUp(){
         int cols = grid.get(0).size();
         ArrayList<Symbol> newRow = new ArrayList<>();
@@ -53,13 +40,13 @@ public class Map {
         }
     }
 
-    public void expand(int row, int col){
+    public void expandIfNeeded(int row, int col){
         int lastRow = grid.size() - 1;
         int lastCol = grid.get(0).size() - 1;
 
         // Only expand if the cell is exactly on an edge
         if (row == 0){ 
-        expandUp();
+            expandUp();
         } else if (row == lastRow) expandDown();
 
         if (col == 0){ 
@@ -68,17 +55,19 @@ public class Map {
     }
 
     public void setCell(int row, int col, Symbol symbol){
+        grid.get(row).set(col,symbol);
+    }
+
+    public void placeSymbol(int row, int col, Symbol symbol){
         int lastRow = grid.size() - 1;
         int lastCol = grid.get(0).size() - 1;
 
         if (row < 0 || row > lastRow || col < 0 || col > lastCol) {
             throw new IndexOutOfBoundsException("Target cell is outside the grid.");
         }
-
-
-        //sets the cell to intended vale
-        grid.get(row).set(col,symbol);
-        expand(row, col);
+        
+        setCell(row, col, symbol);
+        expandIfNeeded(row, col);
     }
 
     public Symbol getCell(int row, int col){
