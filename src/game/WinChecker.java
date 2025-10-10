@@ -5,8 +5,7 @@ import model.Symbol;
 
 public class WinChecker {
     private static final int WIN_LENGTH = 4; //win condition, default is connect 4
-    
-
+   
      public boolean isGameWon(Symbol sym,int row,int col, Map map){
         
         if( checkHorizontal(sym, row, col, map)||
