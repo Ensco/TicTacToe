@@ -13,7 +13,7 @@ public class app {
         WinChecker winChecker = new WinChecker();
         TurnManager turnManager = new TurnManager(game, winChecker);
 
-        while(!game.getGameState()){
+        while(!game.getIsGameWon()){
             game.renderMap();
             System.out.println("it's " + game.getCurrPlayer().getName() + " turn. Write your coordinates!");
 
@@ -24,7 +24,7 @@ public class app {
             turnManager.playTurn(a, b);
             
             if (a == 9){
-                game.setGameStateToWin();
+                game.setGameToWon();
             }
         }
         game.renderMap();

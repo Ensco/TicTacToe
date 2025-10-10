@@ -10,7 +10,7 @@ public class TurnManager {
         this.game = game;
         this.winChecker = winChecker;
     }
-    
+
     //Places symbol of current player and switches and updates turn.
     public void playTurn(int row, int col){
         Player currentPlayer = game.getCurrPlayer();
@@ -33,7 +33,7 @@ public class TurnManager {
         //Check for win
         if(winChecker.isGameWon(sym, row, col, map)) {
             System.out.println(currentPlayer.getName() + " won!");
-            game.setGameStateToWin();
+            game.setGameToWon();
             return;
         }
 
