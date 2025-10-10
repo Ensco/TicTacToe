@@ -73,6 +73,12 @@ public class Map {
     }
 
     public Symbol getCell(int row, int col){
+        int lastRow = grid.size() - 1;
+        int lastCol = grid.get(0).size() - 1;
+
+        if (row < 0 || row > lastRow || col < 0 || col > lastCol) {
+            return Symbol.EMPTY;
+        }
         return grid.get(row).get(col);
     }
 

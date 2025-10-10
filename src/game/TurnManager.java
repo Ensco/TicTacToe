@@ -28,6 +28,7 @@ public class TurnManager {
             map.placeSymbol(sym, row, col);
         } catch (IndexOutOfBoundsException e) {
             System.err.println("Invalid move! Outside the grid");
+            return;
         }
 
         //Check for win
