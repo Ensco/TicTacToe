@@ -8,7 +8,10 @@ public class app {
 
         Player p1 = new Player("Player 1", Symbol.X);
         Player p2 = new Player("Player 2", Symbol.O);
+
         GameState game = new GameState(p1,p2);
+        WinChecker winChecker = new WinChecker();
+        TurnManager turnManager = new TurnManager(game, winChecker);
 
         while(!game.getGameState()){
             game.renderMap();
@@ -18,7 +21,7 @@ public class app {
             int a = sc.nextInt();
             int b = sc.nextInt();       
 
-            game.playTurn(a, b);
+            turnManager.playTurn(a, b);
             
             if (a == 9){
                 game.setGameStateToWin();
