@@ -8,7 +8,7 @@ public class app {
 
         Player p1 = new Player("Player 1", Symbol.X);
         Player p2 = new Player("Player 2", Symbol.O);
-        Game game = new Game(p1,p2);
+        GameState game = new GameState(p1,p2);
 
         while(!game.getGameState()){
             game.renderMap();
