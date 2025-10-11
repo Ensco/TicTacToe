@@ -30,16 +30,16 @@ public class GameState {
         this.isGameWon = true;
     }
 
-    public void renderMap(){
-        map.drawMap();
-    }
-
     public Player getCurrPlayer(){
         return currentPlayer;
     }
 
     public Map getMap(){
         return map;
+    }
+
+    public int getRound(){
+        return round;
     }
 
     public void nextTurn(){
