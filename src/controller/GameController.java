@@ -17,32 +17,72 @@ public class GameController {
         this.sc = new Scanner(System.in);
     }
 
-    public void startGame(){
-        Map map = game.getMap();
+    public Map getGameMap(){
+        return game.getMap();
+    }
 
-        while(!game.getIsGameWon()){
-            Player currentPlayer =  game.getCurrPlayer();
+    public Player getCurrentPlayer(){
+        return game.getCurrPlayer();
+    }
 
-            view.showMap(map);
-            view.showTurnInfo(currentPlayer.getName());;
+    public void playTurn(int row, int col){
+       turnManager.playTurn(row, col); 
+    }
 
-            int a = sc.nextInt();
-            int b = sc.nextInt();       
+    public void printError(String error){
+        view.showError(error);
+    }
 
+    public void setGameToWon(){
+        game.setGameToWon();
+    }
+
+    public void showMap(Map map){
+        view.showMap(map);
+    }
+    
+    public void showTurnInfo(String playerName){
+        view.showTurnInfo(playerName);
+    }
+
+    public int scanValidInt(){
+        int num = 0;
+        boolean error = true;
+        while(error){
             try{
-            turnManager.playTurn(a, b);
-            } catch(Exception e){
-                view.showError(e.getMessage());
-                continue;
-            }
-            
-            if (a == 9){
-                game.setGameToWon();
+                num = sc.nextInt(); 
+                error = false;
+            }catch(java.util.InputMismatchException e){
+                printError("Invalid input. Enter a number.");
+                sc.nextLine();
             }
         }
-        view.showMap(map);
-        sc.close();
+        return num;
+    }
 
+    public void startGame(){
+        Map map = getGameMap();
+        int userInputA = 0;
+        int userInputB = 0;
+
+        while(!game.getIsGameWon()){
+            Player currentPlayer =  getCurrentPlayer();
+
+            showMap(map);
+            showTurnInfo(currentPlayer.getName());
+
+            userInputA = scanValidInt();
+            userInputB = scanValidInt();
+
+            try{
+            playTurn(userInputA, userInputB);
+            } catch(IllegalArgumentException | IndexOutOfBoundsException e){
+                printError(e.getMessage());
+                continue;
+            }
+        }
+        showMap(map);
+        sc.close();
     }
     
 }
