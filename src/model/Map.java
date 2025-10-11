@@ -8,7 +8,7 @@ public class Map {
         for(int i = 0; i < initialSize; i++){
             ArrayList<Symbol> row = new ArrayList<>();
             for(int j = 0; j < initialSize; j++){
-                row.add(Symbol.EMPTY);
+                row.add(Symbol.E);
             }
             grid.add(row);
         }
@@ -17,26 +17,26 @@ public class Map {
     private void expandUp(){
         int cols = grid.get(0).size();
         ArrayList<Symbol> newRow = new ArrayList<>();
-        for (int i = 0; i < cols; i++) newRow.add(Symbol.EMPTY);
+        for (int i = 0; i < cols; i++) newRow.add(Symbol.E);
         grid.add(0, newRow);
     }
 
     private void expandDown(){
         int cols = grid.get(0).size();
         ArrayList<Symbol> newRow = new ArrayList<>();
-        for (int i = 0; i < cols; i++) newRow.add(Symbol.EMPTY);
+        for (int i = 0; i < cols; i++) newRow.add(Symbol.E);
         grid.add(newRow);
     }
 
     private void expandLeft(){
         for (ArrayList<Symbol> row : grid) {
-            row.add(0, Symbol.EMPTY);
+            row.add(0, Symbol.E);
         }
     }
 
     private void expandRight(){
         for (ArrayList<Symbol> row : grid) {
-            row.add(Symbol.EMPTY);
+            row.add(Symbol.E);
         }
     }
 
@@ -77,7 +77,7 @@ public class Map {
         int lastCol = grid.get(0).size() - 1;
 
         if (row < 0 || row > lastRow || col < 0 || col > lastCol) {
-            return Symbol.EMPTY;
+            return Symbol.E;
         }
         return grid.get(row).get(col);
     }
@@ -88,16 +88,5 @@ public class Map {
 
     public int getMapCols(){
         return grid.get(0).size();
-    }
-
-    public void drawMap(){
-        for(int i = 0; i < grid.size(); i++){
-            System.out.println();
-            for(int j = 0; j < grid.get(0).size(); j++){
-                Symbol cellValue = getCell(i,j);
-                System.out.print(cellValue + " ");
-            }
-        }
-        System.out.println();
     }
 }
