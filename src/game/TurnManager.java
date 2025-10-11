@@ -18,26 +18,20 @@ public class TurnManager {
         Symbol sym = currentPlayer.getSymbol();
 
         //Check if move is valid
-        if(map.getCell(row,col) != Symbol.EMPTY){
-            System.err.println("You cant place your symbol here!");
-            return;
+        if(map.getCell(row,col) != Symbol.E){
+            throw new IllegalArgumentException("Spot is already occupied");
         }
 
         //Place symbol
         try{
             map.placeSymbol(sym, row, col);
         } catch (IndexOutOfBoundsException e) {
-            System.err.println("Invalid move! Outside the grid");
-            return;
+            throw new IndexOutOfBoundsException("Invalid move! Outside the grid");
         }
 
         //Check for win
         if(winChecker.isGameWon(sym, row, col, map)) {
-            System.out.println(currentPlayer.getName() + " won!");
             game.setGameToWon();
-            return;
-        }
-
-        game.nextTurn();
+        } else{game.nextTurn();}
     }
 }
