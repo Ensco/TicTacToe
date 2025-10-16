@@ -17,34 +17,6 @@ public class GameController {
         this.sc = new Scanner(System.in);
     }
 
-    public Map getGameMap(){
-        return game.getMap();
-    }
-
-    public Player getCurrentPlayer(){
-        return game.getCurrPlayer();
-    }
-
-    public void playTurn(int row, int col){
-       turnManager.playTurn(row, col); 
-    }
-
-    public void printError(String error){
-        view.showError(error);
-    }
-
-    public void setGameToWon(){
-        game.setGameToWon();
-    }
-
-    public void showMap(Map map){
-        view.showMap(map);
-    }
-    
-    public void showTurnInfo(String playerName){
-        view.showTurnInfo(playerName);
-    }
-
     public int scanValidInt(){
         int num = 0;
         boolean error = true;
@@ -53,7 +25,7 @@ public class GameController {
                 num = sc.nextInt(); 
                 error = false;
             }catch(java.util.InputMismatchException e){
-                printError("Invalid input. Enter a number.");
+                view.showError("Invalid input. Enter a number.");
                 sc.nextLine();
             }
         }
@@ -61,27 +33,27 @@ public class GameController {
     }
 
     public void startGame(){
-        Map map = getGameMap();
+        Map map = game.getMap();
         int userInputA = 0;
         int userInputB = 0;
 
         while(!game.getIsGameWon()){
-            Player currentPlayer =  getCurrentPlayer();
+            Player currentPlayer =  game.getCurrPlayer();
 
-            showMap(map);
-            showTurnInfo(currentPlayer.getName());
+            view.showMap(map);
+            view.showTurnInfo(currentPlayer.getName());
 
             userInputA = scanValidInt();
             userInputB = scanValidInt();
 
             try{
-            playTurn(userInputA, userInputB);
+            turnManager.playTurn(userInputA, userInputB);
             } catch(IllegalArgumentException | IndexOutOfBoundsException e){
-                printError(e.getMessage());
+                view.showError(e.getMessage());
                 continue;
             }
         }
-        showMap(map);
+        view.showMap(map);
         sc.close();
     }
     
