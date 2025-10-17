@@ -17,7 +17,7 @@ public class GameController {
         this.sc = new Scanner(System.in);
     }
 
-    public int scanValidInt(){
+    private int scanValidInt(){
         int num = 0;
         boolean error = true;
         while(error){
@@ -33,28 +33,37 @@ public class GameController {
     }
 
     public void startGame(){
-        Map map = game.getMap();
-        int userInputA = 0;
-        int userInputB = 0;
-
         while(!game.getIsGameWon()){
-            Player currentPlayer =  game.getCurrPlayer();
-
-            view.showMap(map);
-            view.showTurnInfo(currentPlayer.getName());
-
-            userInputA = scanValidInt();
-            userInputB = scanValidInt();
-
             try{
-            turnManager.playTurn(userInputA, userInputB);
-            } catch(IllegalArgumentException | IndexOutOfBoundsException e){
-                view.showError(e.getMessage());
-                continue;
-            }
+            playSingleTurn();
+            } catch(Exception e){continue;}
         }
-        view.showMap(map);
+       endGame();
+    }
+
+    private void playSingleTurn(){
+            
+        Player currentPlayer =  game.getCurrPlayer();
+
+        view.showMap(game.getMap());
+        view.showTurnInfo(currentPlayer.getName());
+
+        int userInputA = scanValidInt();
+        int userInputB = scanValidInt();
+
+        try{
+        turnManager.playTurn(userInputA, userInputB);
+        } catch(IllegalArgumentException | IndexOutOfBoundsException e){
+            view.showError(e.getMessage());
+        }
+    }
+
+    private void endGame(){
+
+        view.showMap(game.getMap());
+        view.showWinner(game.getCurrPlayer().getName());
         sc.close();
+
     }
     
 }
